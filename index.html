@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b55">
+<title>Пятый Б — Новый год</title>
+<style>
+:root{color-scheme:dark;--bg:#081a35;--panel:#102b50;--panel2:#163963;--gold:#ffd978;--text:#f7f8ff;--muted:#c0cce0;--line:#31527a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:radial-gradient(ellipse at 50% -10%,#24548a 0,#102b50 42%,#07162d 100%);overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(2px 2px at 20px 30px,#fff 98%,transparent),radial-gradient(2px 2px at 90px 80px,#fff 98%,transparent),radial-gradient(1px 1px at 150px 140px,#fff 98%,transparent);background-size:190px 190px;animation:fall 18s linear infinite}@keyframes fall{to{background-position:0 190px}}
+.wrap{width:min(920px,calc(100% - 28px));margin:auto;padding:34px 0 60px;position:relative}.hero{text-align:center;padding:24px 12px 30px}.eyebrow{color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:12px;font-weight:800}.hero h1{font-size:clamp(34px,7vw,58px);line-height:1.04;margin:12px 0;color:#fff;text-shadow:0 5px 25px #0005}.hero p{color:var(--muted);margin:0;font-size:16px}.ornaments{font-size:27px;letter-spacing:10px;margin-bottom:12px}
+.card{background:linear-gradient(145deg,#15365fef,#0d2546f2);border:1px solid #ffffff20;border-radius:22px;padding:22px;box-shadow:0 18px 50px #0003;margin:16px 0}.card h2{margin:0 0 8px;font-size:22px}.muted{color:var(--muted);font-size:14px;line-height:1.5}.field{display:grid;gap:8px;margin:16px 0}.field label{font-size:14px;color:#dce7f8;font-weight:650}input,textarea,select{width:100%;border:1px solid #52749b;background:#091d38;color:#fff;border-radius:12px;padding:13px 14px;font:inherit;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffd97822}textarea{min-height:110px;resize:vertical}button{border:0;border-radius:12px;padding:13px 18px;background:linear-gradient(120deg,#ffdf88,#f5b94c);color:#32220a;font-weight:800;font-size:15px;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button{background:#17385f;color:#e8f0ff;border:1px solid #ffffff20}.tabs button.active{background:var(--gold);color:#32220a}.hidden{display:none!important}.notice{border:1px solid #d6b65b66;background:#4d411d55;border-radius:12px;padding:12px 14px;color:#ffedbb;font-size:13px;line-height:1.5;margin-top:14px}.greeting{border:1px solid var(--line);border-radius:15px;padding:15px;margin:12px 0;background:#0a2140}.greeting .meta{font-size:12px;color:#aebfd8;margin-bottom:8px}.greeting p{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;line-height:1.5}.empty{text-align:center;color:var(--muted);padding:26px 8px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.user{color:var(--gold);font-weight:750}.smallbtn{padding:8px 11px;font-size:12px;background:#24486f;color:#fff}.footer{text-align:center;color:#91a7c5;font-size:12px;margin-top:28px}
+</style>
+</head>
+<body><div class="snow"></div><main class="wrap">
+<header class="hero"><div class="ornaments">❄️ 🎄 ✨</div><div class="eyebrow">Праздничная страничка нашего класса</div><h1>Пятый Б<br>— Новый год!</h1><p>Дарим друг другу добрые слова и новогоднее настроение 💙</p></header>
+<section id="registration" class="card"><h2>🎅 Добро пожаловать!</h2><p class="muted">Напиши своё имя, чтобы войти на сайт. Нужны только русские буквы.</p><form id="registerForm"><div class="field"><label for="nameInput">Твоё имя</label><input id="nameInput" maxlength="30" autocomplete="given-name" placeholder="Например, Глеб" value="Глеб" required></div><button type="submit">Войти на праздник ✨</button></form><p id="registerError" class="muted" role="alert"></p></section>
+<section id="app" class="hidden">
+<div class="card topline"><div>Ты на сайте как <span id="currentUser" class="user"></span> 🎄</div><button id="changeUser" class="smallbtn" type="button">Сменить имя</button></div>
+<nav class="tabs" aria-label="Разделы сайта"><button class="active" data-tab="send" type="button">💌 Поздравить</button><button data-tab="inbox" type="button">📨 Мои сообщения</button><button data-tab="wall" type="button">🌟 Общая лента</button></nav>
+<section id="send" class="card tabpanel"><h2>💌 Отправить поздравление</h2><form id="greetingForm"><div class="field"><label for="recipient">Кому отправить?</label><select id="recipient" required></select></div><div class="field"><label for="privateText">Твоё поздравление</label><textarea id="privateText" maxlength="1000" placeholder="Пожелай однокласснику что-нибудь хорошее..." required></textarea></div><button type="submit">Отправить лично</button></form><div class="notice">Личное поздравление появится в разделе «Мои сообщения» у выбранного получателя.</div><hr style="border:0;border-top:1px solid #31527a;margin:22px 0"><h2>🌟 Поздравить весь класс</h2><form id="publicForm"><div class="field"><label for="publicText">Поздравление для общей ленты</label><textarea id="publicText" maxlength="1000" placeholder="С Новым годом, Пятый Б!..." required></textarea></div><button type="submit">Опубликовать для всех</button></form></section>
+<section id="inbox" class="card tabpanel hidden"><h2>📨 Мои личные сообщения</h2><div id="inboxList"></div></section>
+<section id="wall" class="card tabpanel hidden"><h2>🌟 Общая лента поздравлений</h2><div id="wallList"></div></section>
+</section>
+<p class="footer">Сделано с новогодним настроением для 5 «Б» 🎁</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='pyatyb_ny_shared_demo_v1';
+let state=JSON.parse(localStorage.getItem(KEY)||'{"users":[],"private":[],"public":[]}');
+let current=localStorage.getItem('pyatyb_current_user')||'';
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function validName(s){return /^[А-ЯЁа-яё]+(?:[ -][А-ЯЁа-яё]+)*$/.test(s.trim())}
+function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showApp(){ $('registration').classList.add('hidden');$('app').classList.remove('hidden');$('currentUser').textContent=current;renderRecipients();renderLists()}
+function renderRecipients(){const sel=$('recipient');sel.replaceChildren();const others=state.users.filter(n=>n!==current);if(!others.length){const o=document.createElement('option');o.value='';o.textContent='Пока нет других имён на этом устройстве';sel.append(o);sel.disabled=true}else{sel.disabled=false;for(const n of others){const o=document.createElement('option');o.value=n;o.textContent=n;sel.append(o)}}}
+function card(item,privateMode){const article=document.createElement('article');article.className='greeting';const meta=document.createElement('div');meta.className='meta';meta.textContent=privateMode?('От '+item.from+' · '+item.date):('От '+item.from+' · '+item.date);const p=document.createElement('p');p.textContent=item.text;article.append(meta,p);return article}
+function renderLists(){const inbox=$('inboxList');inbox.replaceChildren();const mine=state.private.filter(x=>x.to===current).slice().reverse();if(!mine.length){inbox.innerHTML='<div class="empty">Пока нет личных поздравлений. Они появятся здесь 💙</div>'}else mine.forEach(x=>inbox.append(card(x,true)));const wall=$('wallList');wall.replaceChildren();const posts=state.public.slice().reverse();if(!posts.length){wall.innerHTML='<div class="empty">Лента пока пустая. Напиши первое поздравление! ✨</div>'}else posts.forEach(x=>wall.append(card(x,false)))}
+function dateNow(){return new Date().toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'})}
+$('registerForm').addEventListener('submit',e=>{e.preventDefault();const n=$('nameInput').value.trim();if(!validName(n)){$('registerError').textContent='Используй только русские буквы. Можно добавить пробел или дефис.';return}if(!state.users.includes(n))state.users.push(n);current=n;localStorage.setItem('pyatyb_current_user',current);save();showApp()});
+$('changeUser').addEventListener('click',()=>{current='';localStorage.removeItem('pyatyb_current_user');$('app').classList.add('hidden');$('registration').classList.remove('hidden');$('nameInput').value=''});
+$('greetingForm').addEventListener('submit',e=>{e.preventDefault();const to=$('recipient').value,text=$('privateText').value.trim();if(!to||!text)return;state.private.push({from:current,to,text,date:dateNow()});save();$('privateText').value='';alert('Поздравление сохранено! 💌');renderLists()});
+$('publicForm').addEventListener('submit',e=>{e.preventDefault();const text=$('publicText').value.trim();if(!text)return;state.public.push({from:current,text,date:dateNow()});save();$('publicText').value='';alert('Поздравление добавлено в общую ленту! 🌟');renderLists()});
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tabpanel').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab))}));
+if(current&&state.users.includes(current))showApp();
+</script></body></html>
